@@ -1,0 +1,436 @@
+{
+  "restaurants": [
+    {
+      "id": 1,
+      "slug": "onegin-bar",
+      "name": "Онегин Бар",
+      "description": "Демонстрационный каталог ресторана с блюдами европейской кухни.",
+      "address": "Демонстрационная точка 1, Новокузнецк",
+      "latitude": 53.758,
+      "longitude": 87.125,
+      "cuisine_names": [
+        "Европейская",
+        "Авторская"
+      ],
+      "cuisine_keys": [
+        "european",
+        "signature"
+      ],
+      "rating": 4.8,
+      "delivery_min_minutes": 30,
+      "delivery_max_minutes": 50,
+      "delivery_fee": 149,
+      "free_delivery_threshold": 1000,
+      "image_path": "images/onegin.png",
+      "banner_path": "images/adonegin.png",
+      "is_active": true,
+      "accepts_orders": true
+    },
+    {
+      "id": 2,
+      "slug": "masterskaya-muki",
+      "name": "Мастерская муки",
+      "description": "Демонстрационный каталог пиццы и итальянских блюд.",
+      "address": "Демонстрационная точка 2, Новокузнецк",
+      "latitude": 53.754,
+      "longitude": 87.118,
+      "cuisine_names": [
+        "Пицца",
+        "Итальянская"
+      ],
+      "cuisine_keys": [
+        "pizza",
+        "italian"
+      ],
+      "rating": 4.7,
+      "delivery_min_minutes": 25,
+      "delivery_max_minutes": 45,
+      "delivery_fee": 149,
+      "free_delivery_threshold": 1500,
+      "image_path": "images/masterskayamuki.png",
+      "banner_path": "images/admasterskaya.png",
+      "is_active": true,
+      "accepts_orders": true
+    },
+    {
+      "id": 3,
+      "slug": "vkusno-i-tochka",
+      "name": "Вкусно — и точка",
+      "description": "Демонстрационный каталог бургеров и закусок.",
+      "address": "Демонстрационная точка 3, Новокузнецк",
+      "latitude": 53.753,
+      "longitude": 87.13,
+      "cuisine_names": [
+        "Бургеры",
+        "Американская"
+      ],
+      "cuisine_keys": [
+        "burgers",
+        "american"
+      ],
+      "rating": 4.6,
+      "delivery_min_minutes": 20,
+      "delivery_max_minutes": 40,
+      "delivery_fee": 129,
+      "free_delivery_threshold": 999,
+      "image_path": "images/vkusno.png",
+      "banner_path": "images/advkusno.png",
+      "is_active": true,
+      "accepts_orders": true
+    },
+    {
+      "id": 4,
+      "slug": "hochu-puri",
+      "name": "Хочу Пури",
+      "description": "Демонстрационный каталог грузинской кухни.",
+      "address": "Демонстрационная точка 4, Новокузнецк",
+      "latitude": 53.76,
+      "longitude": 87.135,
+      "cuisine_names": [
+        "Грузинская"
+      ],
+      "cuisine_keys": [
+        "georgian"
+      ],
+      "rating": 4.5,
+      "delivery_min_minutes": 25,
+      "delivery_max_minutes": 45,
+      "delivery_fee": 129,
+      "free_delivery_threshold": 1000,
+      "image_path": "images/hochupuri.png",
+      "banner_path": "images/adhochup.png",
+      "is_active": true,
+      "accepts_orders": true
+    }
+  ],
+  "categories": [
+    {
+      "id": 11,
+      "restaurant_id": 1,
+      "slug": "pasta",
+      "name": "Паста",
+      "sort_order": 1
+    },
+    {
+      "id": 12,
+      "restaurant_id": 1,
+      "slug": "salads",
+      "name": "Салаты",
+      "sort_order": 2
+    },
+    {
+      "id": 13,
+      "restaurant_id": 1,
+      "slug": "snacks",
+      "name": "Закуски",
+      "sort_order": 3
+    },
+    {
+      "id": 14,
+      "restaurant_id": 1,
+      "slug": "desserts",
+      "name": "Десерты",
+      "sort_order": 4
+    },
+    {
+      "id": 21,
+      "restaurant_id": 2,
+      "slug": "pizza",
+      "name": "Пицца",
+      "sort_order": 1
+    },
+    {
+      "id": 22,
+      "restaurant_id": 2,
+      "slug": "salads",
+      "name": "Салаты",
+      "sort_order": 2
+    },
+    {
+      "id": 23,
+      "restaurant_id": 2,
+      "slug": "desserts",
+      "name": "Десерты",
+      "sort_order": 3
+    },
+    {
+      "id": 31,
+      "restaurant_id": 3,
+      "slug": "burgers",
+      "name": "Бургеры",
+      "sort_order": 1
+    },
+    {
+      "id": 32,
+      "restaurant_id": 3,
+      "slug": "sides",
+      "name": "Закуски",
+      "sort_order": 2
+    },
+    {
+      "id": 33,
+      "restaurant_id": 3,
+      "slug": "drinks",
+      "name": "Напитки",
+      "sort_order": 3
+    },
+    {
+      "id": 41,
+      "restaurant_id": 4,
+      "slug": "baking",
+      "name": "Выпечка",
+      "sort_order": 1
+    },
+    {
+      "id": 42,
+      "restaurant_id": 4,
+      "slug": "hot",
+      "name": "Горячее",
+      "sort_order": 2
+    },
+    {
+      "id": 43,
+      "restaurant_id": 4,
+      "slug": "snacks",
+      "name": "Закуски",
+      "sort_order": 3
+    },
+    {
+      "id": 44,
+      "restaurant_id": 4,
+      "slug": "drinks",
+      "name": "Напитки",
+      "sort_order": 4
+    }
+  ],
+  "items": [
+    {
+      "id": 1011,
+      "restaurant_id": 1,
+      "category_id": 11,
+      "name": "Фетучини с курицей и грибами",
+      "description": "Паста фетучини, куриное филе, грибы, сливочный соус, пармезан.",
+      "price": 590,
+      "is_popular": true,
+      "sort_order": 1,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1012,
+      "restaurant_id": 1,
+      "category_id": 12,
+      "name": "Салат Посольский",
+      "description": "Куриное филе, картофель, яйцо, огурец, соус.",
+      "price": 470,
+      "is_popular": true,
+      "sort_order": 2,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1013,
+      "restaurant_id": 1,
+      "category_id": 13,
+      "name": "Луковые кольца",
+      "description": "Хрустящие луковые кольца с соусом.",
+      "price": 340,
+      "is_popular": true,
+      "sort_order": 3,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1014,
+      "restaurant_id": 1,
+      "category_id": 14,
+      "name": "Мороженое",
+      "description": "Ванильное мороженое с топпингом.",
+      "price": 290,
+      "is_popular": true,
+      "sort_order": 4,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1021,
+      "restaurant_id": 2,
+      "category_id": 21,
+      "name": "Пицца Маргарита",
+      "description": "Томатный соус, моцарелла, базилик.",
+      "price": 490,
+      "is_popular": true,
+      "sort_order": 1,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1022,
+      "restaurant_id": 2,
+      "category_id": 21,
+      "name": "Пицца Пепперони",
+      "description": "Томатный соус, сыр, колбаски пепперони.",
+      "price": 590,
+      "is_popular": true,
+      "sort_order": 2,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1023,
+      "restaurant_id": 2,
+      "category_id": 21,
+      "name": "Пицца Четыре сыра",
+      "description": "Моцарелла, горгонзола, пармезан, сливочный сыр.",
+      "price": 690,
+      "is_popular": false,
+      "sort_order": 3,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1024,
+      "restaurant_id": 2,
+      "category_id": 22,
+      "name": "Салат Цезарь",
+      "description": "Листья салата, курица, сухарики, сыр, соус.",
+      "price": 420,
+      "is_popular": false,
+      "sort_order": 4,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1025,
+      "restaurant_id": 2,
+      "category_id": 23,
+      "name": "Тирамису",
+      "description": "Десерт с кремом и кофейной пропиткой.",
+      "price": 350,
+      "is_popular": false,
+      "sort_order": 5,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1031,
+      "restaurant_id": 3,
+      "category_id": 31,
+      "name": "Чизбургер",
+      "description": "Булочка, котлета, сыр, овощи, соус.",
+      "price": 179,
+      "is_popular": true,
+      "sort_order": 1,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1032,
+      "restaurant_id": 3,
+      "category_id": 31,
+      "name": "Двойной бургер",
+      "description": "Две котлеты, сыр, салат, соус.",
+      "price": 329,
+      "is_popular": true,
+      "sort_order": 2,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1033,
+      "restaurant_id": 3,
+      "category_id": 32,
+      "name": "Картофель фри",
+      "description": "Картофель фри с солью.",
+      "price": 159,
+      "is_popular": true,
+      "sort_order": 3,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1034,
+      "restaurant_id": 3,
+      "category_id": 32,
+      "name": "Наггетсы",
+      "description": "Куриные наггетсы.",
+      "price": 259,
+      "is_popular": false,
+      "sort_order": 4,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1035,
+      "restaurant_id": 3,
+      "category_id": 33,
+      "name": "Морс ягодный",
+      "description": "Прохладительный ягодный напиток.",
+      "price": 139,
+      "is_popular": false,
+      "sort_order": 5,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1041,
+      "restaurant_id": 4,
+      "category_id": 41,
+      "name": "Хачапури по-аджарски",
+      "description": "Лодочка из теста, сыр, яйцо, сливочное масло.",
+      "price": 590,
+      "is_popular": true,
+      "sort_order": 1,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1042,
+      "restaurant_id": 4,
+      "category_id": 42,
+      "name": "Хинкали с говядиной, 5 шт.",
+      "description": "Хинкали с мясной начинкой и специями.",
+      "price": 650,
+      "is_popular": true,
+      "sort_order": 2,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1043,
+      "restaurant_id": 4,
+      "category_id": 42,
+      "name": "Чахохбили",
+      "description": "Курица в томатном соусе с зеленью.",
+      "price": 590,
+      "is_popular": false,
+      "sort_order": 3,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1044,
+      "restaurant_id": 4,
+      "category_id": 43,
+      "name": "Пхали",
+      "description": "Закуска из овощей, зелени и орехов.",
+      "price": 390,
+      "is_popular": false,
+      "sort_order": 4,
+      "image_path": null,
+      "is_available": true
+    },
+    {
+      "id": 1045,
+      "restaurant_id": 4,
+      "category_id": 44,
+      "name": "Лимонад Тархун",
+      "description": "Газированный напиток со вкусом тархуна.",
+      "price": 240,
+      "is_popular": false,
+      "sort_order": 5,
+      "image_path": null,
+      "is_available": true
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#fffaf3">
+  <meta name="color-scheme" content="light dark">
+  <meta name="foodflow-api-base" content="">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="FoodFlow - рестораны и доставка еды в Новокузнецке.">
+  <title>FoodFlow - доставка еды</title>
+  <script src="js/theme.js?v=9"></script>
+  <link rel="stylesheet" href="css/style.css?v=28">
+  <link rel="stylesheet" href="css/glass.css?v=19">
+  <script src="js/glass.js?v=13" defer></script>
+  <script src="js/runtime-config.js?v=1" defer></script>
+  <script src="js/demo-catalog.js?v=2" defer></script>
+  <script src="js/auth-validation.js?v=1" defer></script>
+  <script src="js/http-client.js?v=4" defer></script>
+  <script src="js/optional-api.js?v=2" defer></script>
+  <script src="js/api-services.js?v=5" defer></script>
+  <script src="js/auth-service.js?v=6" defer></script>
+  <script src="js/map-loader.js?v=2" defer></script>
+  <script src="js/map-appearance.js?v=1" defer></script>
+  <script src="js/tracking-map.js?v=10" defer></script>
+  <script src="js/address-picker.js?v=3" defer></script>
+  <script src="js/courier-map.js?v=3" defer></script>
+  <script src="js/ui-select.js?v=2" defer></script>
+  <script src="js/live-ui.js?v=1" defer></script>
+  <script src="js/address-ui.js?v=6" defer></script>
+  <script src="js/client-orders.js?v=1" defer></script>
+  <script src="js/role-ui.js?v=43" defer></script>
+  <script src="js/panel-ui.js?v=12" defer></script>
+  <script src="js/server-config.js?v=10" defer></script>
+<script src="js/image-assets.js?v=2" defer></script>
+  <script src="js/app.js?v=56" defer></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" fill="currentColor" stroke="none"/><circle cx="12" cy="10" r="2.7" fill="white" stroke="none"/></symbol>
+    <symbol id="icon-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path d="m12 2 3 6.4 7 1-5 5 .9 7-5.9-3.3L6.1 21l.9-6.6-5-5 7-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.4 4.6a5.5 5.5 0 0 0-7.8 0l-.6.6-.6-.6a5.5 5.5 0 0 0-7.8 7.8L12 21l8.4-8.6a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+    <symbol id="icon-home" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3Z"/></symbol>
+    <symbol id="icon-map-restaurant" viewBox="0 0 24 24"><path d="M4 3v5a4 4 0 0 0 8 0V3M8 3v18M20 21V3c-3 1-4.5 4-4.5 7v3H20"/></symbol>
+    <symbol id="icon-map-courier" viewBox="0 0 24 24"><circle cx="9" cy="5.5" r="3"/><path d="M3 21v-3.5a6 6 0 0 1 9-5.2M15 15v-1a2 2 0 0 1 4 0v1"/><rect x="12" y="15" width="10" height="6" rx="1.5"/></symbol>
+    <symbol id="icon-map-position" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></symbol>
+    <symbol id="icon-orders" viewBox="0 0 24 24"><path d="M8 5V3h8v2M4 5h16v16H4ZM4 11h5l1 3h4l1-3h5"/></symbol>
+    <symbol id="icon-bag" viewBox="0 0 24 24"><path d="M4 8h16l1 13H3L4 8Z"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="icon-truck" viewBox="0 0 24 24"><path d="M3 17V6h12v11m0-8h4l3 4v4h-2m-5 0h1m-5 0h-2m-6 0h2"/><circle cx="7" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
+    <symbol id="icon-dish" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="8.5"/><path d="M2 3v5m2-5v5M2 8c0 1.5 2 1.5 2 0m-1 1.2V21M21 3c-1.6 1.2-2 3-2 5v2h2zm0 7v11"/></symbol>
+    <symbol id="icon-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M3 21v-2a9 6 0 0 1 18 0v2Z"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20.6 14.1A9 9 0 0 1 9.9 3.4 9 9 0 1 0 20.6 14.1Z"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="m12 5-7 7 7 7M5 12h15"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="icon-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16Zm9-13 4 4"/></symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13M10 11v5m4-5v5"/></symbol>
+    <symbol id="icon-star-outline" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+  </svg>
+
+  <div class="app app--home" id="home">
+    <header class="topbar">
+      <div class="topbar__identity">
+        <a class="brand" href="#/home" data-route="home" aria-label="FoodFlow, на главную">Food<span>Flow</span></a>
+        <a class="location" href="#/addresses" data-route="addresses">
+          <svg class="icon location__pin" aria-hidden="true"><use href="#icon-pin"/></svg>
+          <span class="visually-hidden">Адрес доставки: </span>
+          <span class="location__copy">
+            <span id="home-address" title="">Указать адрес доставки</span>
+            <span class="location__caption" aria-hidden="true">Доставка</span>
+          </span>
+          <svg class="icon location__chevron" aria-hidden="true"><use href="#icon-chevron"/></svg>
+        </a>
+      </div>
+      <div class="topbar__actions">
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Тёмная тема" aria-pressed="false">
+        <svg class="icon theme-toggle__sun" aria-hidden="true"><use href="#icon-sun"/></svg>
+        <svg class="icon theme-toggle__moon" aria-hidden="true"><use href="#icon-moon"/></svg>
+      </button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <p id="demo-notice" class="info-note demo-notice" hidden>Демонстрационный режим: данные учебные, оформление заказа и вход недоступны.</p>
+      <div id="home-screen">
+      <div class="home-filters">
+      <search class="search" aria-label="Поиск ресторанов">
+        <svg class="icon search__icon" aria-hidden="true"><use href="#icon-search"/></svg>
+        <label class="visually-hidden" for="restaurant-search">Поиск ресторанов</label>
+        <input id="restaurant-search" type="search" placeholder="Поиск ресторанов" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="restaurant-list">
+        <button class="icon-button search__clear" id="clear-search" type="button" aria-label="Очистить поиск" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#icon-close"/></svg>
+        </button>
+      </search>
+
+      <div class="categories category-arc" role="group" aria-label="Категории ресторанов">
+        <button class="category" type="button" data-category="burgers" aria-pressed="false"><span class="category__content"><span class="category__visual category__visual--burgers" aria-hidden="true"></span><span>Бургеры</span></span></button>
+        <button class="category" type="button" data-category="pizza" aria-pressed="false"><span class="category__content"><span class="category__visual category__visual--pizza" aria-hidden="true"></span><span>Пицца</span></span></button>
+        <button class="category is-active" type="button" data-category="all" aria-pressed="true"><span class="category__content"><span class="category__visual category__visual--all" aria-hidden="true"></span><span>Все</span></span></button>
+        <button class="category" type="button" data-category="sushi" aria-pressed="false"><span class="category__content"><span class="category__visual category__visual--sushi" aria-hidden="true"></span><span>Суши</span></span></button>
+        <button class="category" type="button" data-category="wok" aria-pressed="false"><span class="category__content"><span class="category__visual category__visual--wok" aria-hidden="true"></span><span>Wok</span></span></button>
+      </div>
+      </div>
+
+      <section class="promotions" aria-label="Предложения ресторанов" aria-roledescription="карусель" hidden>
+        <div class="promotions__track" id="promotions-track" tabindex="0" role="group" aria-label="Баннеры ресторанов. Используйте свайп или стрелки"></div>
+        <div class="promotions__controls" id="promotion-controls" hidden>
+          <button class="promotion-control" id="promotion-toggle" type="button" aria-label="Остановить автопрокрутку" aria-controls="promotions-track">
+            <svg class="icon" aria-hidden="true"><use href="#icon-pause"/></svg>
+          </button>
+          <div class="promotions__pagination" id="promotion-dots" role="group" aria-label="Выбрать баннер"></div>
+          <button class="promotion-control promotion-control--previous" id="promotion-previous" type="button" aria-label="Предыдущий баннер" aria-controls="promotions-track">
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </button>
+          <button class="promotion-control" id="promotion-next" type="button" aria-label="Следующий баннер" aria-controls="promotions-track">
+            <svg class="icon" aria-hidden="true"><use href="#icon-chevron"/></svg>
+          </button>
+        </div>
+        <p class="visually-hidden" id="promotion-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <div class="home-loading" id="home-loading" role="status" hidden>
+        <span class="spinner" aria-hidden="true"></span>Загружаем рестораны…
+      </div>
+      <section class="restaurants" aria-labelledby="restaurants-title" hidden>
+        <div class="section-heading">
+          <div class="section-heading__title">
+            <h1 id="restaurants-title">Рестораны</h1>
+            <p id="results-status" role="status" aria-atomic="true"></p>
+          </div>
+          <button class="text-button" id="show-all" type="button" hidden>Сбросить фильтры</button>
+        </div>
+        <ul class="restaurant-list" id="restaurant-list"></ul>
+        <div id="catalog-status" role="status" aria-live="polite"></div>
+      </section>
+      <noscript><p class="noscript-message">Включите JavaScript, чтобы увидеть рестораны и пользоваться поиском.</p></noscript>
+      </div>
+      <section id="screen" tabindex="-1" hidden></section>
+    </main>
+    <button class="cart-bar" id="cart-bar" type="button" data-route="cart" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#icon-bag"/></svg>
+      <span class="cart-label">Корзина</span>
+      <span id="cart-count" class="cart-count"></span>
+      <span id="cart-amount"></span>
+    </button>
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <dialog id="confirmation" aria-labelledby="confirmation-title" aria-describedby="confirmation-message">
+      <button class="sheet-handle" type="button" aria-label="Закрыть подтверждение" id="confirmation-dismiss"><span></span></button>
+      <h2 id="confirmation-title">Подтверждение</h2>
+      <p id="confirmation-message"></p>
+      <div class="dialog-actions">
+        <button class="reset-button" id="confirmation-cancel" type="button">Отмена</button>
+        <button class="primary-button" id="confirmation-accept" type="button">Очистить и продолжить</button>
+      </div>
+    </dialog>
+
+    <nav class="bottom-nav" aria-label="Основная навигация">
+      <span class="nav-lens" aria-hidden="true"></span>
+      <a class="nav-item nav-item--active" href="#/home" data-route="home" aria-current="page">
+        <svg class="icon" aria-hidden="true"><use href="#icon-home"/></svg><span>Главная</span>
+      </a>
+      <a class="nav-item" href="#/orders" data-route="orders">
+        <svg class="icon" aria-hidden="true"><use href="#icon-orders"/></svg><span>Заказы</span>
+      </a>
+      <a class="nav-item" href="#/favorites" data-route="favorites">
+        <svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg><span>Избранное</span>
+      </a>
+      <a class="nav-item" href="#/profile" data-route="profile">
+        <svg class="icon" aria-hidden="true"><use href="#icon-user"/></svg><span>Профиль</span>
+      </a>
+    </nav>
+  </div>
+</body>
+</html>

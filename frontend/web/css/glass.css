@@ -1,0 +1,375 @@
+/* FoodFlow materials: a CSS interpretation of Liquid Glass, not Apple's renderer.
+   Layout and product colors live in style.css. Optical materials live only here.
+   Regular = controls, clear = over photos, elevated = floating chrome / sheets,
+   prominent = primary action, subtle = secondary controls, tinted = selection.
+   Dark is the theme mapping of every material; interactive is the state layer. */
+:root {
+  --glass-regular: rgb(255 255 255 / .54);
+  --glass-elevated: rgb(255 255 255 / .70);
+  --glass-subtle: rgb(255 255 255 / .35);
+  --glass-clear: rgb(22 22 22 / .40);
+  --glass-rim: rgb(255 255 255 / .48);
+  --glass-low-rim: rgb(65 62 57 / .14);
+  --glass-light: rgb(255 255 255 / .16);
+  --glass-glint: rgb(255 255 255 / .38);
+  --glass-inner-shade: rgb(38 38 38 / .06);
+  --glass-shadow-sm: 0 2px 8px rgb(39 37 34 / .06);
+  --glass-shadow-lg: 0 10px 30px rgb(39 37 34 / .15), 0 2px 6px rgb(39 37 34 / .06);
+  --glass-lens: rgb(255 255 255 / .42);
+  --glass-lens-tint: rgb(175 20 11 / .035);
+  --glass-filter: rgb(38 38 36 / .86);
+  --glass-filter-light: rgb(255 255 255 / .08);
+  --glass-prominent: rgb(199 68 38 / .92);
+  --glass-tinted: var(--glass-filter);
+  --glass-blur: 16px;
+  --glass-saturation: 1.2;
+  --motion-press: 140ms;
+  --motion-state: 240ms;
+  --motion-panel: 360ms;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-spring: cubic-bezier(.22, 1.28, .36, 1);
+}
+
+:root[data-theme="dark"] {
+  --glass-regular: rgb(43 43 39 / .62);
+  --glass-elevated: rgb(34 34 31 / .70);
+  --glass-subtle: rgb(48 48 43 / .46);
+  --glass-clear: rgb(18 18 18 / .38);
+  --glass-rim: rgb(255 255 255 / .19);
+  --glass-low-rim: rgb(255 255 255 / .09);
+  --glass-light: rgb(255 255 255 / .045);
+  --glass-glint: rgb(255 255 255 / .24);
+  --glass-inner-shade: rgb(0 0 0 / .08);
+  --glass-shadow-sm: 0 2px 8px rgb(0 0 0 / .12);
+  --glass-shadow-lg: 0 10px 30px rgb(0 0 0 / .30), 0 2px 6px rgb(0 0 0 / .15);
+  --glass-lens: rgb(255 255 255 / .12);
+  --glass-lens-tint: rgb(255 255 255 / .06);
+  --glass-filter: rgb(238 234 226 / .85);
+  --glass-filter-light: rgb(255 255 255 / .055);
+}
+
+/* The shared optical shell. Pseudo-elements never intercept controls or text. */
+:is(.glass, .glass-regular, .glass-elevated, .glass-subtle, .glass-clear, .glass-prominent, .glass-tinted, .bottom-nav, .cart-bar, .search, .category:where(:not(.category-arc .category)), .icon-button,
+    .reset-button, .primary-button, .add-button, .quantity-control,
+    .appearance-control, dialog, .toast) {
+  --material-fill: var(--glass-regular);
+  --material-solid: var(--card);
+  --material-light: var(--glass-light);
+  --material-rim: var(--glass-rim);
+  --material-shadow: var(--glass-shadow-sm);
+  --material-blur: var(--glass-blur);
+  border: 1px solid var(--glass-low-rim);
+  border-top-color: var(--material-rim);
+  background-color: var(--material-solid);
+  background-image: linear-gradient(180deg, var(--material-light), transparent 72%);
+  box-shadow: inset 0 1px 0 var(--material-light), var(--material-shadow);
+}
+
+:is(.glass, .glass-regular, .glass-elevated, .glass-subtle, .glass-clear, .glass-prominent, .glass-tinted, .search, .category:where(:not(.category-arc .category)), .icon-button, .reset-button, .primary-button, .add-button, .quantity-control) {
+  position: relative;
+}
+:is(.glass, .glass-regular, .glass-elevated, .glass-subtle, .glass-clear, .glass-prominent, .glass-tinted, .bottom-nav, .cart-bar, .search, .category:where(:not(.category-arc .category)), .icon-button,
+    .reset-button, .primary-button, .add-button, .quantity-control, dialog)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  /* A narrow, low-contrast edge catches light without painting a gloss over the surface. */
+  background: linear-gradient(150deg, var(--glass-glint), transparent 35%, transparent 75%, var(--glass-low-rim));
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: .55;
+  transition: opacity var(--motion-press) ease;
+}
+
+/* Material roles, available as reusable classes and mapped to existing controls. */
+:is(.glass--elevated, .glass-elevated, .bottom-nav, .cart-bar, dialog, .toast) {
+  --material-fill: var(--glass-elevated);
+  --material-shadow: var(--glass-shadow-lg);
+  --material-blur: 24px;
+}
+:is(.glass--subtle, .glass-subtle, .search__clear, .favorite, .cart-item__title .icon-button) {
+  --material-fill: var(--glass-subtle);
+  --material-shadow: 0 2px 5px rgb(0 0 0 / .04);
+  --material-blur: 10px;
+}
+:is(.glass--clear, .glass-clear, .restaurant-hero__toolbar .icon-button) {
+  --material-fill: var(--glass-clear);
+  --material-solid: var(--photo-control-solid);
+  --material-rim: rgb(255 255 255 / .28);
+  --material-light: rgb(255 255 255 / .06);
+  --material-blur: 12px;
+  color: var(--photo-control-text);
+}
+:is(.glass--prominent, .glass-prominent, .primary-button:not(:disabled)) {
+  --material-fill: var(--glass-prominent);
+  --material-solid: var(--cta);
+  --material-light: rgb(255 255 255 / .08);
+  --material-rim: rgb(255 255 255 / .3);
+  color: var(--on-cta);
+}
+:is(.glass--tinted, .glass-tinted, .category:where(:not(.category-arc .category)).is-active) {
+  --material-fill: var(--glass-tinted);
+  --material-solid: var(--filter-fill);
+  --material-light: var(--glass-filter-light);
+  color: var(--filter-text);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is(.glass, .glass-regular, .glass-elevated, .glass-subtle, .glass-clear, .glass-prominent, .glass-tinted, .bottom-nav, .cart-bar, .search, .category:where(:not(.category-arc .category)), .icon-button,
+      .reset-button, .primary-button, .add-button, .quantity-control,
+      .appearance-control, dialog, .toast) {
+    background-color: var(--material-fill);
+  }
+  /* In-flow controls sit on an opaque page/card, with no imagery beneath them.
+     Their optical shell is identical without allocating a backdrop texture.
+     Reserve real sampling for surfaces that actually pass over other content. */
+  :is(.glass, .glass-regular, .glass-elevated, .glass-subtle, .glass-clear, .glass-prominent, .glass-tinted, .bottom-nav, .cart-bar, .restaurant-hero__toolbar .icon-button, dialog, .toast) {
+    -webkit-backdrop-filter: blur(var(--material-blur)) saturate(var(--glass-saturation));
+    backdrop-filter: blur(var(--material-blur)) saturate(var(--glass-saturation));
+  }
+  /* Small interactive controls can cross images in scrolling and alternate layouts. */
+  :is(.search, .category:where(:not(.category-arc .category)), .theme-toggle, .restaurant .favorite, .restaurant-menu .add-button) {
+    -webkit-backdrop-filter: blur(8px) saturate(1.15);
+    backdrop-filter: blur(8px) saturate(1.15);
+  }
+}
+
+/* Content and compact controls. */
+.restaurant__link { transition: transform var(--motion-state) var(--ease-spring); }
+.restaurant__link:active { transform: scale(.985); }
+.restaurant__name { margin-right: 38px; }
+.restaurant .favorite { position: absolute; top: 6px; right: 6px; width: 38px; height: 38px; padding: 9px; border-radius: 50%; }
+.restaurant .favorite::before { content: ""; position: absolute; inset: -3px; }
+.restaurant .favorite .icon { width: 18px; height: 18px; }
+.restaurant-hero__toolbar .icon-button { position: relative; border-color: var(--control-border); }
+.restaurant-intro h1 { font-weight: 700; }
+.dish h3 { font-weight: 650; }
+.dish strong { font-size: 1.0625rem; }
+.cart-summary__total { color: var(--heading); }
+.empty-state { padding-block: 36px; }
+.empty-state > .icon { width: 40px; height: 40px; stroke-width: 1.4; }
+.info-note { background: var(--card); }
+
+.icon-button, .back-button, .reset-button, .primary-button { border-radius: 999px; }
+.category { border-radius: 999px; min-height: 40px; padding: 8px 15px; margin-block: 2px; font-weight: 600; }
+.category::before { content: ""; position: absolute; inset: -2px 0; border: 0; background: none; }
+.category.is-active::before, .menu-categories .category.is-active::before { background: none; border: 0; }
+.category.is-active { color: var(--filter-text); }
+.categories { gap: 8px; padding-block: 5px; }
+.search { transition: box-shadow var(--motion-state) ease, border-color var(--motion-state) ease; }
+.search input { border-radius: inherit; }
+.search:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--focus); }
+.search__clear { border: 0; box-shadow: none; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; margin-right: 3px; }
+.search__clear::after { display: none; }
+.restaurant-menu .add-button { border-radius: 50%; min-width: 44px; color: var(--accent); }
+.restaurant-menu .add-button:disabled { border-radius: 999px; }
+.quantity-control, .restaurant-menu .quantity-control { border-radius: 999px; }
+.quantity-control button { border-radius: 50%; }
+.quantity-control span { min-width: 26px; }
+.appearance-setting { gap: 14px; }
+.appearance-setting select { border-radius: 999px; padding-inline: 14px; }
+.appearance-setting select option { background: var(--card); color: var(--text); }
+
+/* Floating navigation, cart and notifications. */
+.bottom-nav { padding: 5px; isolation: isolate; }
+.nav-item { position: relative; z-index: 1; border: 0; gap: 4px; font-weight: 500; }
+.nav-item--active { color: var(--accent); background: none; box-shadow: none; }
+.nav-item .icon { transition: transform var(--motion-state) var(--ease-spring), stroke-width var(--motion-state) ease; }
+.nav-item--active .icon { transform: translateY(-1px); }
+.theme-ready .nav-item--active .icon { animation: none; }
+.cart-bar { min-width: min(232px, calc(100% - 28px)); padding: 5px 7px 5px 14px; gap: 8px; border-radius: 999px; }
+.cart-bar.is-added { animation: cart-arrive 380ms var(--ease-spring); }
+.cart-bar:active:not(:disabled) { transform: translateX(-50%) scale(.97); }
+.toast { width: max-content; max-width: min(460px, calc(100% - 28px)); color: var(--text); border-radius: 22px; text-align: center; animation: toast-enter var(--motion-state) var(--ease-out); }
+
+/* Native dialog semantics keep focus trapping, inert background and Escape. */
+dialog { margin: auto auto calc(12px + env(safe-area-inset-bottom, 0px)); border-radius: 30px; padding: 42px 24px 24px; max-width: 480px; box-shadow: var(--glass-shadow-lg); }
+dialog[open] { animation: sheet-enter var(--motion-panel) var(--ease-spring); }
+dialog::backdrop { background: rgb(25 25 23 / .46); animation: backdrop-enter var(--motion-state) ease; }
+dialog.is-closing { animation: sheet-exit 180ms ease-in forwards; }
+dialog.is-closing::backdrop { animation: backdrop-exit 180ms ease-in forwards; }
+dialog h2 { font-weight: 700; }
+dialog p { color: var(--text); }
+.sheet-handle { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 72px; height: 38px; display: grid; place-items: center; padding: 0; background: transparent; border-radius: 18px; touch-action: none; }
+.sheet-handle span { width: 34px; height: 4px; border-radius: 4px; background: var(--muted); opacity: .7; }
+.sheet-handle:active:not(:disabled) { transform: translateX(-50%) scale(.97); }
+.dialog-actions { gap: 10px; }
+.dialog-actions > button { flex: 1 1 140px; }
+body.has-modal { overflow: hidden; }
+
+/* One interactive state layer; no perpetual decorative animation or layout loop. */
+:is(.glass--interactive, .category, .icon-button, .reset-button, .primary-button, .add-button, .quantity-control button) {
+  transition: transform var(--motion-state) var(--ease-spring), color var(--motion-press) ease, box-shadow var(--motion-press) ease, border-color var(--motion-press) ease;
+}
+:is(.category, .icon-button, .reset-button, .primary-button, .add-button):active:not(:disabled) { transform: scale(.97); box-shadow: inset 0 1px 3px rgb(0 0 0 / .06); }
+:is(.category, .icon-button, .reset-button, .primary-button, .add-button):active::after { opacity: .75; }
+:is(button:disabled, .restaurant-menu .add-button:disabled) { background: var(--surface); color: var(--disabled); box-shadow: none; border-color: var(--divider); -webkit-backdrop-filter: none; backdrop-filter: none; }
+button:disabled::after { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.category, .icon-button, .reset-button, .add-button):hover:not(:disabled) { background-color: var(--material-fill); border-color: var(--glass-rim); }
+  .primary-button:hover:not(:disabled) { background-color: var(--cta-hover); }
+  .restaurant:hover { border-color: var(--control-border); }
+}
+@keyframes cart-arrive { 0% { transform: translateX(-50%) scale(.94); } 55% { transform: translateX(-50%) scale(1.035); } 100% { transform: translateX(-50%) scale(1); } }
+@keyframes toast-enter { from { opacity: 0; transform: translateX(-50%) translateY(8px); } }
+@keyframes sheet-enter { from { opacity: .5; transform: translateY(60px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes sheet-exit { to { opacity: 0; transform: translateY(50px) scale(.98); } }
+@keyframes backdrop-enter { from { opacity: 0; } }
+@keyframes backdrop-exit { to { opacity: 0; } }
+@media (min-width: 760px) { dialog { margin: auto; } }
+@media (max-width: 359px) {
+  .category { padding-inline: 13px; }
+  .bottom-nav { width: calc(100% - 16px); }
+  .restaurant .favorite { width: 34px; height: 34px; padding: 7px; }
+  .restaurant .favorite::before { inset: -5px; }
+  dialog { padding-inline: 18px; }
+}
+/* FoodFlow soft surfaces: shared semantic colors for customer and role screens. */
+:root {
+  --page: #fffaf3; --card: #fff; --surface: #f0f0ed;
+  --text: #252523; --heading: #222220; --muted: #6d6d69;
+  --accent: #c34628; --accent-hover: #aa391f; --accent-soft: #fff0eb;
+  --secondary: #555751; --divider: #e9e9e5; --control-border: #d4d4cf;
+  --rating: #d95831; --cta: #c74426; --cta-hover: #b83d21; --cta-pressed: #9c341d;
+  --filter-fill: #262624; --filter-text: #fff; --badge: #ffdfd3;
+  --shadow: 0 4px 18px rgba(35,35,30,.06); --nav-height: 60px;
+}
+:root[data-theme="dark"] {
+  --page: #191917; --card: #252522; --surface: #30302d;
+  --text: #f3f1ec; --heading: #f7f5f0; --muted: #b9b8b1;
+  --accent: #ff9b80; --accent-hover: #ffb6a2; --accent-soft: #473029;
+  --secondary: #c8c8bf; --divider: #3b3b36; --control-border: #66665e;
+  --rating: #ff9b70; --cta: #c74426; --cta-hover: #b83d21; --cta-pressed: #9c341d;
+  --filter-fill: #eeeae2; --filter-text: #242420; --badge: #674237;
+  --on-badge: #fff; --shadow: 0 4px 18px rgba(0,0,0,.18);
+}
+.topbar { position: relative; min-height: 74px; padding-block: 10px; }
+.topbar::before { display: none; }
+.brand { min-height: 30px; font-size: 1.35rem; }
+.location { max-width: 100%; min-height: 28px; text-decoration: none; }
+.location span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.search { min-height: 52px; border: 1px solid var(--divider); border-radius: 16px; }
+.search:focus-within { box-shadow: 0 0 0 3px var(--focus); }
+.menu-categories .category { color: var(--text); }
+.menu-categories .category.is-active { color: var(--filter-text); }
+.promotions__track, .promotion { border-radius: 14px; }
+.restaurant { border: 1px solid var(--divider); border-radius: 16px; box-shadow: var(--shadow); }
+.restaurant__link { min-height: 116px; padding: 9px; gap: 12px; }
+.restaurant__media { flex-basis: 100px; height: 100px; border-radius: 11px; }
+.restaurant__name { margin-bottom: 4px; }
+.restaurant__cuisine, .restaurant__delivery { margin-top: 3px; }
+
+.cart-item, .cart-summary, .empty-state, .info-note { border: 1px solid var(--divider); border-radius: 16px; }
+
+.primary-button:not(:disabled):active { background: var(--cta-pressed); }
+.bottom-nav { min-height: 60px; border-radius: 20px; }
+.nav-item { min-height: 48px; color: var(--muted); }
+.nav-item--active { color: var(--accent); }
+
+.cart-bar { color: var(--text); font-weight: 650; }
+.cart-bar > .icon { color: var(--accent); }
+#cart-amount { margin-inline-start: auto; padding: 7px 10px; border-radius: 999px; background: var(--filter-fill); color: var(--filter-text); }
+.cart-count { background: var(--accent-soft); color: var(--accent); }
+.tracking-map { height: clamp(300px, 48vh, 520px); border-radius: 16px; }
+.order-layout { display: grid; align-items: start; gap: 14px; }
+.order-layout .cart-items, .order-layout .cart-summary, .order-layout .checkout-button { max-width: none; margin: 0; }
+.cart-basket, .checkout-items, .checkout-address { min-width: 0; padding: 0 12px; border: 1px solid var(--divider); border-radius: var(--radius-md); background: var(--card); }
+.cart-restaurant { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-block: 4px; }
+.cart-restaurant a { display: flex; align-items: center; gap: 7px; min-height: 44px; min-width: 0; color: var(--heading); text-decoration: none; font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+.cart-restaurant a .icon { width: 18px; height: 18px; color: var(--accent); }
+.cart-restaurant a .icon:last-child { width: 14px; }
+.cart-restaurant button { flex-shrink: 0; }
+.cart-empty { max-width: 560px; margin-inline: auto; }
+#cart-validation { padding: 8px 12px; margin-bottom: 8px; border-radius: 8px; background: var(--surface); color: var(--text); font-size: .8125rem; }
+#cart-validation .loading-state { justify-content: flex-start; min-height: 26px; }
+#cart-validation .spinner { width: 16px; height: 16px; }
+.cart-product { display: flex; align-items: flex-start; gap: 10px; margin: 0; padding: 8px 0; border: 0; border-top: 1px solid var(--divider); border-radius: 0; }
+.cart-product__image { flex: 0 0 auto; width: clamp(52px, 16vw, 72px); height: auto; aspect-ratio: 1; margin-top: 4px; border-radius: 8px; object-fit: cover; }
+.cart-product__image.image-placeholder:not(.image-placeholder--failed) { width: 28px; height: 28px; }
+.cart-product__image.image-placeholder .icon { width: 17px; height: 17px; }
+.cart-product__body { flex: 1; min-width: 0; }
+.cart-product .cart-item__title { gap: 3px; }
+.cart-product .cart-item__title .icon-button { width: 44px; height: 44px; margin-right: -8px; border-color: transparent; background: transparent; box-shadow: none; color: var(--muted); }
+.cart-product .cart-item__title .icon { width: 18px; height: 18px; }
+.cart-product p { margin: 0; }
+.cart-product .cart-item__bottom { gap: 4px 8px; }
+.cart-product .cart-item__bottom strong { font-size: 1rem; }
+.order-layout .order-summary { min-width: 0; padding: 14px; }
+.order-summary h2, .checkout-items h2, .checkout-address h2 { font-size: 1rem; line-height: 1.35; }
+.order-summary > div { margin-top: 8px; }
+.order-summary > div > :first-child { color: var(--muted); }
+.order-summary > div > :last-child { white-space: normal; overflow-wrap: anywhere; text-align: end; }
+.order-summary .cart-summary__total { margin-top: 10px; padding-top: 10px; }
+.order-summary .cart-summary__total strong:first-child { color: var(--heading); font-size: .9375rem; }
+.order-summary .cart-summary__total strong:last-child { color: var(--text); font-size: 1.25rem; font-weight: 750; }
+.order-summary__actions { display: grid; gap: 8px; margin-top: 12px; }
+.order-summary__actions p { margin: 0; }
+.order-summary__actions .checkout-button { min-height: 50px; font-weight: 700; }
+.order-summary__actions .order-feedback { padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); color: var(--error); }
+.order-summary__actions #checkout-attempt { margin: 0; padding: 10px; background: var(--surface); }
+.order-summary__progress:empty { display: none; }
+.order-summary__note, .checkout-notice { color: var(--muted); }
+.checkout-details { display: grid; gap: 14px; min-width: 0; }
+.checkout-items__heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0 10px; min-height: 52px; }
+.checkout-items__heading h2 { overflow-wrap: anywhere; }
+.checkout-item { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 9px 0; border-top: 1px solid var(--divider); }
+.checkout-item > div { min-width: 0; }
+.checkout-item h3 { font-size: .875rem; line-height: 1.35; overflow-wrap: anywhere; }
+.checkout-item p { margin-top: 3px; color: var(--muted); font-size: .75rem; }
+.checkout-item > strong { flex: 0 0 auto; font-size: .875rem; font-variant-numeric: tabular-nums; }
+.checkout-address { padding-block: 12px; }
+.checkout-address .address-current { justify-content: flex-start; gap: 8px; min-height: 44px; padding: 7px 0 0; border: 0; border-radius: 8px; }
+.checkout-address__pin { width: 16px; height: 18px; color: var(--accent); }
+.checkout-address__label { display: block; color: var(--muted); font-size: .75rem; }
+.checkout-address .address-card__body { flex: 1; min-width: 0; }
+.checkout-address .address-card__text { font-size: .875rem; line-height: 1.4; overflow-wrap: anywhere; }
+.checkout-address .address-current__change { max-width: 42%; font-size: .75rem; text-wrap: wrap; }
+.checkout-address__empty { display: grid; justify-items: start; gap: 8px; margin-top: 6px; color: var(--muted); font-size: .8125rem; }
+@media (min-width: 760px) {
+  .order-layout { grid-template-columns: minmax(0, 1.55fr) minmax(268px, 1fr); gap: clamp(16px, 3vw, 28px); }
+  .order-layout .order-summary { padding: 18px; }
+  .cart-basket, .checkout-items, .checkout-address { padding-inline: 16px; }
+  .cart-product { padding-block: 10px; }
+}
+.tracking-details { margin-top: 8px; }
+.tracking-details #tracking-status { margin: 4px 0 8px; color: var(--accent); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .category-arc { scroll-behavior: auto; } .category-arc .category { transition: none; } }
+
+/* Moving selection stays inside the compact navigation. */
+.nav-lens { position: absolute; top: 0; left: 0; width: 0; height: 0; border-radius: 999px; pointer-events: none; z-index: 0; opacity: 0;
+  border: 1px solid var(--glass-rim);
+  background: linear-gradient(180deg, var(--glass-lens), var(--glass-lens-tint));
+  box-shadow: inset 0 1px 0 var(--glass-light), 0 1px 4px rgb(0 0 0 / .07);
+  transition: transform 480ms var(--ease-spring), opacity 160ms ease;
+}
+.nav-lens.is-visible { opacity: 1; }
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .quantity-control { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+}
+.search:focus-within { border-color: var(--accent); box-shadow: inset 0 1px 0 var(--glass-rim), 0 0 0 3px var(--focus); }
+/* Opaque materials retain shape and selection in unsupported browsers and a11y modes. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :is(.glass, .glass-regular, .glass-elevated, .glass-subtle, .glass-clear, .glass-prominent, .glass-tinted, .bottom-nav, .cart-bar, .search, .category:where(:not(.category-arc .category)), .icon-button,
+      .reset-button, .primary-button, .add-button, .quantity-control,
+      .appearance-control, .restaurant-hero__toolbar .icon-button, .restaurant-menu .add-button, .restaurant-menu .quantity-control, dialog, .toast) {
+    background: var(--material-solid); -webkit-backdrop-filter: none; backdrop-filter: none;
+    border-color: var(--control-border); box-shadow: none;
+  }
+  .nav-lens { background: var(--accent-soft); border-color: var(--accent); }
+  :is(.glass, .glass-regular, .glass-elevated, .glass-subtle, .glass-clear, .glass-prominent, .glass-tinted, .bottom-nav, .cart-bar, .search, .category:where(:not(.category-arc .category)), .icon-button,
+      .reset-button, .primary-button, .add-button, .quantity-control, dialog)::after { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, *::backdrop { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .nav-lens { background: Highlight; border: 2px solid Highlight; }
+  .nav-item--active { color: HighlightText; }
+}
